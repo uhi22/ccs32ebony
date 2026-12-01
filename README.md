@@ -77,8 +77,9 @@ ccs32dave.
 
 ## Quick start
 
-1. Flash the modem with the sniffer firmware (see the patch's README in pyPLC) and couple it to
-   the CP line: [docs/hardware-setup.md](docs/hardware-setup.md).
+1. Flash the modem with the sniffer firmware (see the patch's README in pyPLC) and place its RF
+   wires next to the charging cable (no CP/PE connection needed):
+   [docs/hardware-setup.md](docs/hardware-setup.md).
 2. Copy `ebony_config.example.h` to `ebony_config.h` and set a Wi-Fi password (at least 8
    characters).
 3. Build and upload (esp32 core 3.x):

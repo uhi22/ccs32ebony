@@ -119,11 +119,17 @@ and whether it reports the sniffer build tag or looks like stock firmware.
 
 ### Coupling to the charging line and power
 
-A TL-PA4010P is built to plug into a mains socket. To sniff CCS, the modem must be coupled to the
-**control pilot (CP) and PE** lines instead, and powered from a low-voltage supply. pyPLC's
-documentation describes hardware modifications of TP-Link adapters for this. This project does not
-document a specific modification. You are responsible for safe isolation from mains and from the
-vehicle/charger.
+A TL-PA4010P is built to plug into a mains socket. For ebony it is taken out of the mains housing
+and powered from a low-voltage supply (pyPLC's [hardware.md](https://github.com/uhi22/pyPLC/blob/master/doc/hardware.md)
+shows the TP-Link boards and the 5 V supply on the original 11 V rail).
+
+**Coupling:** the sniffer only receives, so no galvanic connection to the control pilot (CP) and PE
+is needed. In the field test of 2026-11-21 the modem's RF wires just hung next to the charging
+cable at the charge port, and the whole session was captured (photo in the [README](../README.md)).
+If reception is weak, place the wires closer to the cable, or couple to CP/PE via 1 nF + 150 ohm in
+series as in pyPLC's [EvseMode manual](https://github.com/uhi22/pyPLC/blob/master/doc/EvseMode.md).
+
+You are responsible for safe isolation from mains and from the vehicle/charger.
 
 ### Connection
 
